@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+body.theme-yellow {
+  --bg-page: #fcfaf7;
+  --text-main: #121212;
+  --card-bg: #ffffff;
+  --accent-pop: #fde047;
+  --border-color: #121212;
+}
+
+body.theme-cyber {
+  --bg-page: #0a0a0a;
+  --text-main: #f5f5f5;
+  --card-bg: #141414;
+  --accent-pop: #ffffff;
+  --border-color: #f5f5f5;
+}
+
+body.theme-matrix {
+  --bg-page: #090e0b;
+  --text-main: #86efac;
+  --card-bg: #101c15;
+  --accent-pop: #86efac;
+  --border-color: #86efac;
+}
+
+body.theme-coral {
+  --bg-page: #fffdf9;
+  --text-main: #121212;
+  --card-bg: #ffffff;
+  --accent-pop: #fb7185;
+  --border-color: #121212;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+  }
+}
+
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(128, 128, 128, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 128, 128, 0.08) 1px, transparent 1px);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes brutalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.brutal-pop-in {
+  animation: brutalPopIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.btn-brutal {
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-brutal:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--border-color);
+}
+
+.btn-brutal:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--border-color);
+}
+
+/* Chunky Neo-Brutalist Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+  border-left: 2px solid var(--border-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-pop);
+  border: 2px solid var(--border-color);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ef4444;
+}
+
+.print-only-sheet {
+  display: none;
+}
+
+/* Clean Executive ATS Resume Print Mode */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    background-image: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
